@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>烬夜守望 ASHVIGIL — 双城争渡 · macOS 原生 Metal 动作 RPG</title>
+    <meta
+      name="description"
+      content="《烬夜守望》(AshVigil) 官方网站。长安与罗马双城争渡，千军随行攻防，六系元素与九部位套装，原生 Swift + Metal 打造的 Apple Silicon 动作 RPG。"
+    />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise-layer" aria-hidden="true"></div>
+
+    <header class="site-nav-wrap" id="top">
+      <nav class="site-nav container" aria-label="主导航">
+        <a href="#top" class="brand">
+          <img src="./favicon.svg" alt="" width="30" height="30" class="brand-icon" />
+          <span class="brand-text">
+            <span class="brand-zh">烬夜守望</span>
+            <span class="brand-en">ASHVIGIL</span>
+          </span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#world">世界</a>
+          <a href="#classes">职业</a>
+          <a href="#features">玩法</a>
+          <a href="#gallery">实机</a>
+          <a href="#leaderboard">榜单</a>
+          <a href="#download">下载</a>
+        </div>
+
+        <div class="nav-right">
+          <a
+            href="https://ashvigil-rank.cloud.run/download"
+            class="btn btn-gold btn-sm nav-cta"
+            id="nav-download-btn"
+            rel="noopener"
+          >
+            下载 Mac 版
+          </a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-label="展开导航菜单"
+            aria-controls="nav-links"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            src="./assets/hero-vigil.jpg"
+            alt=""
+            class="hero-img"
+            fetchpriority="high"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="container hero-inner">
+          <p class="hero-badge mono" id="hero-version-badge">
+            macOS 原生 Metal · Apple Silicon
+          </p>
+          <h1 class="hero-title" id="hero-title">烬夜守望</h1>
+          <p class="hero-subtitle">
+            长安与罗马双城争渡，千军随行，听第七声钟响。
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://ashvigil-rank.cloud.run/download"
+              class="btn btn-primary"
+              id="hero-download-btn"
+              rel="noopener"
+            >
+              免费下载 Mac 版
+            </a>
+            <a
+              href="https://ashvigil-rank.cloud.run/"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              全球排行榜
+            </a>
+          </div>
+
+          <dl class="hero-telemetry" aria-label="发行概况">
+            <div>
+              <dt>当前版本</dt>
+              <dd class="mono" id="hero-stat-version">读取中…</dd>
+            </div>
+            <div>
+              <dt>安装包体积</dt>
+              <dd class="mono" id="hero-stat-size">—</dd>
+            </div>
+            <div>
+              <dt>运行平台</dt>
+              <dd id="hero-stat-os">Apple Silicon · macOS 14+</dd>
+            </div>
+            <div>
+              <dt>累计下载</dt>
+              <dd class="mono" id="hero-stat-downloads">—</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- World & Chapters -->
+      <section class="section" id="world" aria-labelledby="world-heading">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow mono">WORLD &amp; CHAPTERS</p>
+            <h2 id="world-heading">双城 · 六境 · 渡口</h2>
+          </div>
+
+          <div class="world-tabs" role="tablist" aria-label="世界与篇章" id="world-tabs">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-world="overworld">
+              万里山河
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-world="changan">
+              长安司天台
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-world="roma">
+              罗马守誓军
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-world="bell">
+              第七声钟
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-world="undertide">
+              潮下长街
+            </button>
+          </div>
+
+          <article class="world-stage" id="world-stage">
+            <figure class="world-visual">
+              <img
+                src="./assets/world-map.jpg"
+                alt="万里山河全境舆图"
+                id="world-image"
+                loading="lazy"
+              />
+            </figure>
+            <div class="world-copy">
+              <p class="world-kicker mono" id="world-kicker">OPEN WORLD</p>
+              <h3 id="world-title">万里山河</h3>
+              <p class="world-desc" id="world-desc">
+                长安与罗马隔六境相望，丝路、盐路与驿道车队按同一只世界时钟穿行。集齐六枚异印，即可叩响逆星塔。
+              </p>
+              <ul class="fact-chips" id="world-facts">
+                <li class="mono">737,280 × 491,520 大世界</li>
+                <li class="mono">10 座互通驿站</li>
+                <li class="mono">1536× 无级缩放山河图</li>
+                <li>六境首领 · 逆星塔六层</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Classes -->
+      <section class="section section-alt" id="classes" aria-labelledby="classes-heading">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow mono">HEROES &amp; ARMATURES</p>
+            <h2 id="classes-heading">四职业 · 八套三维形象</h2>
+          </div>
+
+          <div class="class-controls">
+            <div class="class-tabs" role="tablist" aria-label="选择职业" id="class-tabs">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-role="warden">
+                蜀山剑侠
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-role="knight">
+                圣殿骑士
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-role="ranger">
+                龙骧游侠
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-role="caller">
+                死灵法师
+              </button>
+            </div>
+
+            <div class="gender-toggle" role="group" aria-label="形象性别">
+              <button type="button" class="gender-btn is-active" data-gender="m" aria-pressed="true">男</button>
+              <button type="button" class="gender-btn" data-gender="f" aria-pressed="false">女</button>
+            </div>
+          </div>
+
+          <div class="class-panel" id="class-panel">
+            <div class="class-portrait-frame">
+              <img
+                src="./assets/class-warden-m.jpg"
+                alt="蜀山剑侠 男性三维头像"
+                id="class-portrait"
+                width="400"
+                height="400"
+              />
+              <span class="class-origin mono" id="class-origin">长安司天台</span>
+            </div>
+
+            <div class="class-details">
+              <div class="class-header">
+                <div class="class-title-row">
+                  <h3 id="class-name">蜀山剑侠</h3>
+                  <div class="class-meta-pills">
+                    <span class="meta-pill mono" id="class-primary-el">初始主系 · 火</span>
+                    <span class="meta-pill meta-pill-gold" id="class-signature">4件招牌技 · 万剑归宗</span>
+                  </div>
+                </div>
+                <p class="class-motto" id="class-motto">御剑连斩 · 乾坤剑阵</p>
+              </div>
+
+              <div class="stat-bars" id="class-stats" aria-label="初始基础属性"></div>
+
+              <div class="kit-block">
+                <div class="kit-subtabs" role="tablist" aria-label="技能与流派" id="kit-tabs">
+                  <button type="button" class="subtab-btn is-active" role="tab" aria-selected="true" data-kit="core">
+                    基础招式
+                  </button>
+                  <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-kit="arts">
+                    战技 · 终结 · 绝学
+                  </button>
+                  <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-kit="tree">
+                    技能树 · 六系套装
+                  </button>
+                </div>
+                <div class="kit-stage" id="kit-stage"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Systems -->
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow mono">GAMEPLAY PILLARS</p>
+            <h2 id="features-heading">核心玩法</h2>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-media">
+                <img src="./assets/shot-camp.jpg" alt="军营编制与行军实机截图" loading="lazy" />
+              </div>
+              <div class="feature-body">
+                <h3>千军随行 · 双城攻防</h3>
+                <p>240 vs 240 自主围城与巷战，晋升统兵最高千人。步骑弓投石车混编、训练升阶、每 5 分钟结算军饷。</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-media">
+                <img src="./assets/shot-elements.jpg" alt="六系元素形态与套装效果实机截图" loading="lazy" />
+              </div>
+              <div class="feature-body">
+                <h3>六系元素 · 九部位套装</h3>
+                <p>风、火、雷、电、光明、黑暗六系共鸣与 24 套职业装备，36 个技能树专精，全件耐久损耗与铁匠铺修理。</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-media">
+                <img src="./assets/shot-worldmap.jpg" alt="万里山河全境缩放与路线实机截图" loading="lazy" />
+              </div>
+              <div class="feature-body">
+                <h3>万里商路 · 十站快行</h3>
+                <p>北境丝路、南境盐路与中原驿道运送军粮，十座驿站按距离计价传送，双城互通 480 格个人仓库。</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-media">
+                <img src="./assets/shot-combat.jpg" alt="太极剑阵实时 Metal 渲染战斗截图" loading="lazy" />
+              </div>
+              <div class="feature-body">
+                <h3>原生 Metal · 120Hz 手感</h3>
+                <p>Swift + Metal 零第三方引擎构建。53 骨骼 GPU 蒙皮、120Hz 布料模拟，Apple Silicon 稳帧 60fps 以上。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- In-Game Gallery -->
+      <section class="section section-alt" id="gallery" aria-labelledby="gallery-heading">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow mono">IN-GAME CAPTURES</p>
+            <h2 id="gallery-heading">实机画廊</h2>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- Global Leaderboards -->
+      <section class="section" id="leaderboard" aria-labelledby="leaderboard-heading">
+        <div class="container">
+          <div class="section-head section-head-row">
+            <div>
+              <p class="eyebrow mono">HALL OF THE ASHVIGIL</p>
+              <h2 id="leaderboard-heading">全球榜单</h2>
+            </div>
+            <div class="board-controls">
+              <div class="board-tabs" role="tablist" aria-label="排行榜类型">
+                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-board="campaign">
+                  三幕征途
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-board="tower">
+                  逆星塔
+                </button>
+              </div>
+              <a
+                href="https://ashvigil-rank.cloud.run/"
+                class="btn btn-secondary btn-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                完整榜单
+              </a>
+            </div>
+          </div>
+
+          <div class="board-card">
+            <div class="board-meta">
+              <span class="mono" id="board-status">正在读取实时榜单…</span>
+              <span class="mono" id="board-count">—</span>
+            </div>
+
+            <div class="table-wrap" id="board-table-wrap" hidden>
+              <table class="board-table">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">角色</th>
+                    <th scope="col">职业</th>
+                    <th scope="col">主系</th>
+                    <th scope="col" id="board-col-primary">周目 / 等级</th>
+                    <th scope="col" class="text-right">战绩</th>
+                  </tr>
+                </thead>
+                <tbody id="board-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="board-empty" id="board-empty" hidden>
+              <p id="board-empty-title">虚位以待</p>
+              <a
+                href="https://ashvigil-rank.cloud.run/download"
+                class="btn btn-gold btn-sm"
+                rel="noopener"
+              >
+                下载游戏争夺榜首
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="section section-alt download-section" id="download" aria-labelledby="download-heading">
+        <div class="container">
+          <div class="download-card">
+            <div class="download-main">
+              <p class="eyebrow mono">MACOS CLIENT</p>
+              <h2 id="download-heading">免费下载 macOS 版</h2>
+              <p class="release-notes" id="release-notes">
+                正在从 GitHub Releases 自动读取最新版本说明…
+              </p>
+
+              <div class="download-actions">
+                <a
+                  href="https://ashvigil-rank.cloud.run/download"
+                  class="btn btn-primary"
+                  id="download-primary-btn"
+                  rel="noopener"
+                >
+                  下载 DMG 安装包
+                </a>
+                <a
+                  href="https://github.com/fanjiashu/AshVigil-Downloads/releases/latest/download/AshVigil-macOS-arm64.dmg"
+                  class="btn btn-secondary"
+                  id="download-direct-btn"
+                  rel="noopener"
+                >
+                  GitHub 直链
+                </a>
+                <a
+                  href="https://github.com/fanjiashu/AshVigil-Downloads/releases/latest"
+                  class="btn btn-ghost"
+                  id="release-page-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  发行说明
+                </a>
+              </div>
+
+              <div class="checksum-bar">
+                <span class="checksum-label mono">SHA-256</span>
+                <code class="mono checksum-value" id="release-sha256">正在读取最新校验值…</code>
+                <button type="button" class="btn-copy" id="copy-sha-btn" disabled>复制</button>
+              </div>
+            </div>
+
+            <div class="download-side">
+              <dl class="release-specs">
+                <div>
+                  <dt>版本</dt>
+                  <dd class="mono" id="spec-version">—</dd>
+                </div>
+                <div>
+                  <dt>大小</dt>
+                  <dd class="mono" id="spec-size">—</dd>
+                </div>
+                <div>
+                  <dt>系统</dt>
+                  <dd id="spec-os">macOS 14.0+ (Apple Silicon)</dd>
+                </div>
+                <div>
+                  <dt>下载量</dt>
+                  <dd class="mono" id="spec-downloads">—</dd>
+                </div>
+              </dl>
+
+              <ol class="install-steps">
+                <li>下载 <code>AshVigil-macOS-arm64.dmg</code> 并双击打开。</li>
+                <li>将「烬夜守望」拖入「应用程序」文件夹。</li>
+                <li>
+                  当前为本地签名，未经过 Apple 公证；首次打开若被拦截，请参考
+                  <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">
+                    Apple 安全说明
+                  </a>。
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./favicon.svg" alt="" width="24" height="24" />
+          <span>烬夜守望 ASHVIGIL</span>
+          <span class="mono footer-ver" id="footer-version">macOS</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://ashvigil-rank.cloud.run/" target="_blank" rel="noopener noreferrer">排行榜</a>
+          <a href="https://github.com/fanjiashu/AshVigil-Downloads/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener noreferrer">安装帮助</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div class="lightbox-content">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">×</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="上一张">‹</button>
+        <figure class="lightbox-figure">
+          <img src="" alt="" id="lightbox-img" />
+          <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="下一张">›</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
